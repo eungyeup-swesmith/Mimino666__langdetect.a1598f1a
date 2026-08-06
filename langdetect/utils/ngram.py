@@ -103,7 +103,7 @@ class NGram(object):
         '''
         def repl(m):
             alphabet = cls.TO_NORMALIZE_VI_CHARS.find(m.group(1))
-            dmark = cls.DMARK_CLASS.find(m.group(2))  # Diacritical Mark
+            dmark = cls.DMARK_CLASS.find(m.group(2)) + 1
             return cls.NORMALIZED_VI_CHARS[dmark][alphabet]
         return cls.ALPHABET_WITH_DMARK.sub(repl, text)
 
