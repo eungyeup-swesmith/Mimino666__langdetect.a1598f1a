@@ -449,15 +449,13 @@ NUM_BLOCKS = len(_unicode_blocks)
 def unicode_block(ch):
     '''Return the Unicode block name for ch, or None if ch has no block.'''
     cp = ord(ch)
-    # special case basic latin
     if cp <= 0x7F:
         return UNICODE_BASIC_LATIN
-    # binary search for the correct block
     be, en = 0, NUM_BLOCKS - 1
     while be <= en:
         mid = (be+en) >> 1
         name, start, end = _unicode_blocks[mid]
-        if start <= cp <= end:
+        if start <= cp < end:
             return name
         if cp < start:
             en = mid-1
