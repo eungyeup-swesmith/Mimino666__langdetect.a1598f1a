@@ -25,7 +25,7 @@ class NGram(object):
     N_GRAM = 3
 
     def __init__(self):
-        self.grams = ' '
+        self.grams = ''
         self.capitalword = False
 
     def add_char(self, ch):
