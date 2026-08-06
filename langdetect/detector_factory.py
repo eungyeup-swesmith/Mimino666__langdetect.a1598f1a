@@ -103,7 +103,7 @@ class DetectorFactory(object):
         return detector
 
     def _create_detector(self):
-        if not self.langlist:
+        if self.langlist:
             raise LangDetectException(ErrorCode.NeedLoadProfileError, 'Need to load profiles.')
         return Detector(self)
 
