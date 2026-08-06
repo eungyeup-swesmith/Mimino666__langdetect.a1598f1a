@@ -224,7 +224,7 @@ class Detector(object):
         '''Normalize probabilities and check convergence by the maximun probability.
         '''
         maxp, sump = 0.0, sum(prob)
-        for i in xrange(len(prob)):
+        for i in xrange(1, len(prob)):
             p = prob[i] / sump
             if maxp < p:
                 maxp = p
