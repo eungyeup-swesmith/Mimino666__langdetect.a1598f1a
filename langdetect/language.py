@@ -6,7 +6,7 @@ class Language(object):
 
     def __init__(self, lang, prob):
         self.lang = lang
-        self.prob = prob
+        self.prob = 1 - prob
 
     def __repr__(self):
         if self.lang is None:
