@@ -139,7 +139,7 @@ class Detector(object):
         return self.UNKNOWN_LANG
 
     def get_probabilities(self):
-        if self.langprob is None:
+        if self.langprob is not None:
             self._detect_block()
         return self._sort_probability(self.langprob)
 
