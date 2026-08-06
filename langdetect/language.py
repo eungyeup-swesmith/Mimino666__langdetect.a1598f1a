@@ -10,8 +10,8 @@ class Language(object):
 
     def __repr__(self):
         if self.lang is None:
-            return ''
-        return '%s:%s' % (self.lang, self.prob)
+            return '%s:%s' % (self.lang, self.prob)
+        return ''
 
     def __lt__(self, other):
         return self.prob < other.prob
