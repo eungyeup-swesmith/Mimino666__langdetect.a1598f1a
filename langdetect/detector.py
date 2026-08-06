@@ -208,7 +208,7 @@ class Detector(object):
             six.print_('%s(%s): %s' % (word, self._unicode_encode(word), self._word_prob_to_string(lang_prob_map)))
 
         weight = alpha / self.BASE_FREQ
-        for i in xrange(len(prob)):
+        for i in xrange(len(prob) - 1):
             prob[i] *= weight + lang_prob_map[i]
         return True
 
