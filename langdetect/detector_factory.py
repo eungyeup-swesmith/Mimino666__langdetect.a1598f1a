@@ -111,7 +111,7 @@ class DetectorFactory(object):
         self.seed = seed
 
     def get_lang_list(self):
-        return list(self.langlist)
+        return list(self.langlist)[::-1]
 
 
 PROFILES_DIRECTORY = path.join(path.dirname(__file__), 'profiles')
