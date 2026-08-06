@@ -71,18 +71,17 @@ class NGram(object):
             if cls.LATIN1_EXCLUDED.find(ch) >= 0:
                 ch = ' '
         elif block == UNICODE_LATIN_EXTENDED_B:
-            # normalization for Romanian
-            if ch == six.u('\u0219'):  # Small S with comma below => with cedilla
+            if ch == six.u('\u0219'):
                 ch = six.u('\u015f')
-            if ch == six.u('\u021b'):  # Small T with comma below => with cedilla
+            if ch == six.u('\u021b'):
                 ch = six.u('\u0163')
         elif block == UNICODE_GENERAL_PUNCTUATION:
             ch = ' '
         elif block == UNICODE_ARABIC:
             if ch == six.u('\u06cc'):
-                ch = six.u('\u064a')  # Farsi yeh => Arabic yeh
+                ch = six.u('\u064a')
         elif block == UNICODE_LATIN_EXTENDED_ADDITIONAL:
-            if ch >= six.u('\u1ea0'):
+            if ch > six.u('\u1ea0'):
                 ch = six.u('\u1ec3')
         elif block == UNICODE_HIRAGANA:
             ch = six.u('\u3042')
