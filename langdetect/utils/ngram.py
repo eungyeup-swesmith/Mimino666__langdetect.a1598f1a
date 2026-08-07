@@ -35,8 +35,6 @@ class NGram(object):
         if last_char == ' ':
             self.grams = ' '
             self.capitalword = False
-            if ch == ' ':
-                return
         elif len(self.grams) >= self.N_GRAM:
             self.grams = self.grams[1:]
         self.grams += ch
