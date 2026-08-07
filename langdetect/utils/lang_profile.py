@@ -14,27 +14,6 @@ class LangProfile(object):
     ROMAN_CHAR_RE = re.compile(r'^[A-Za-z]$')
     ROMAN_SUBSTR_RE = re.compile(r'.*[A-Za-z].*')
 
-    def __init__(self, name=None, freq=None, n_words=None):
-        self.freq = defaultdict(int)
-        if freq is not None:
-            self.freq.update(freq)
-
-        if n_words is None:
-            n_words = [0] * NGram.N_GRAM
-
-        self.name = name
-        self.n_words = n_words
-
-    def add(self, gram):
-        '''Add n-gram to profile.'''
-        if self.name is None or gram is None:  # Illegal
-            return
-        length = len(gram)
-        if length < 1 or length > NGram.N_GRAM:  # Illegal
-            return
-        self.n_words[length - 1] += 1
-        self.freq[gram] += 1
-
     def omit_less_freq(self):
         '''Eliminate below less frequency n-grams and noise Latin alphabets.'''
         if self.name is None:  # Illegal
