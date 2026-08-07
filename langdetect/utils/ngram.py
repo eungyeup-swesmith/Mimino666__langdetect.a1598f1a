@@ -54,12 +54,12 @@ class NGram(object):
         if n < 1 or n > self.N_GRAM or len(self.grams) < n:
             return
         if n == 1:
+            return self.grams[-n:]
+        else:
             ch = self.grams[-1]
             if ch == ' ':
                 return
             return ch
-        else:
-            return self.grams[-n:]
 
     @classmethod
     def normalize(cls, ch):
