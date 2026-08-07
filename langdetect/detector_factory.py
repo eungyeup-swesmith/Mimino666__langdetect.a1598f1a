@@ -79,8 +79,6 @@ class DetectorFactory(object):
 
     def add_profile(self, profile, index, langsize):
         lang = profile.name
-        if lang in self.langlist:
-            raise LangDetectException(ErrorCode.DuplicateLangError, 'Duplicate the same language profile.')
         self.langlist.append(lang)
 
         for word in profile.freq:
@@ -90,6 +88,8 @@ class DetectorFactory(object):
             if 1 <= length <= 3:
                 prob = 1.0 * profile.freq.get(word) / profile.n_words[length - 1]
                 self.word_lang_prob_map[word][index] = prob
+        if lang in self.langlist:
+            raise LangDetectException(ErrorCode.DuplicateLangError, 'Duplicate the same language profile.')
 
     def clear(self):
         self.langlist = []
