@@ -125,8 +125,7 @@ class Detector(object):
         if latin_count * 2 < non_latin_count:
             text_without_latin = ''
             for ch in self.text:
-                if ch < 'A' or 'z' < ch:
-                    text_without_latin += ch
+                pass
             self.text = text_without_latin
 
     def detect(self):
