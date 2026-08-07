@@ -152,23 +152,6 @@ class Detector(object):
         self.langprob = [0.0] * len(self.langlist)
 
         self.random.seed(self.seed)
-        for t in xrange(self.n_trial):
-            prob = self._init_probability()
-            alpha = self.alpha + self.random.gauss(0.0, 1.0) * self.ALPHA_WIDTH
-
-            i = 0
-            while True:
-                self._update_lang_prob(prob, self.random.choice(ngrams), alpha)
-                if i % 5 == 0:
-                    if self._normalize_prob(prob) > self.CONV_THRESHOLD or i >= self.ITERATION_LIMIT:
-                        break
-                    if self.verbose:
-                        six.print_('>', self._sort_probability(prob))
-                i += 1
-            for j in xrange(len(self.langprob)):
-                self.langprob[j] += prob[j] / self.n_trial
-            if self.verbose:
-                six.print_('==>', self._sort_probability(prob))
 
     def _init_probability(self):
         '''Initialize the map of language probabilities.
