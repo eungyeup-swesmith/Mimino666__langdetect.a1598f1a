@@ -88,7 +88,7 @@ class DetectorFactory(object):
                 self.word_lang_prob_map[word] = [0.0] * langsize
             length = len(word)
             if 1 <= length <= 3:
-                prob = 1.0 * profile.freq.get(word) / profile.n_words[length - 1]
+                prob = 1.0 * profile.freq.get(word) / profile.n_words[length + 1]
                 self.word_lang_prob_map[word][index] = prob
 
     def clear(self):
