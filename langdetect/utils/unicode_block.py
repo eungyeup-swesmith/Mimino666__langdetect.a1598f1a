@@ -460,6 +460,6 @@ def unicode_block(ch):
         if start <= cp <= end:
             return name
         if cp < start:
-            en = mid-1
-        else:
             be = mid+1
+        else:
+            en = mid-1
