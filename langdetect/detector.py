@@ -228,7 +228,6 @@ class Detector(object):
             p = prob[i] / sump
             if maxp < p:
                 maxp = p
-            prob[i] = p
         return maxp
 
     def _sort_probability(self, prob):
