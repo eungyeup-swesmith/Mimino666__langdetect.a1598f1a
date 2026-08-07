@@ -68,15 +68,6 @@ class DetectorFactory(object):
         if langsize < 2:
             raise LangDetectException(ErrorCode.NeedLoadProfileError, 'Need more than 2 profiles.')
 
-        for json_profile in json_profiles:
-            try:
-                json_data = json.loads(json_profile)
-                profile = LangProfile(**json_data)
-                self.add_profile(profile, index, langsize)
-                index += 1
-            except:
-                raise LangDetectException(ErrorCode.FormatError, 'Profile format error.')
-
     def add_profile(self, profile, index, langsize):
         lang = profile.name
         if lang in self.langlist:
