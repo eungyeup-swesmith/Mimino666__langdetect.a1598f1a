@@ -111,24 +111,6 @@ class Detector(object):
                 self.text += ch
             pre = ch
 
-    def cleaning_text(self):
-        '''Cleaning text to detect
-        (eliminate URL, e-mail address and Latin sentence if it is not written in Latin alphabet).
-        '''
-        latin_count, non_latin_count = 0, 0
-        for ch in self.text:
-            if 'A' <= ch <= 'z':
-                latin_count += 1
-            elif ch >= six.u('\u0300') and unicode_block(ch) != 'Latin Extended Additional':
-                non_latin_count += 1
-
-        if latin_count * 2 < non_latin_count:
-            text_without_latin = ''
-            for ch in self.text:
-                if ch < 'A' or 'z' < ch:
-                    text_without_latin += ch
-            self.text = text_without_latin
-
     def detect(self):
         '''Detect language of the target text and return the language name
         which has the highest probability.
@@ -230,11 +212,6 @@ class Detector(object):
                 maxp = p
             prob[i] = p
         return maxp
-
-    def _sort_probability(self, prob):
-        result = [Language(lang, p) for (lang, p) in zip(self.langlist, prob) if p > self.PROB_THRESHOLD]
-        result.sort(reverse=True)
-        return result
 
     def _unicode_encode(self, word):
         buf = ''
