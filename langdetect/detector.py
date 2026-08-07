@@ -149,11 +149,8 @@ class Detector(object):
         if not ngrams:
             raise LangDetectException(ErrorCode.CantDetectError, 'No features in text.')
 
-        self.langprob = [0.0] * len(self.langlist)
-
         self.random.seed(self.seed)
         for t in xrange(self.n_trial):
-            prob = self._init_probability()
             alpha = self.alpha + self.random.gauss(0.0, 1.0) * self.ALPHA_WIDTH
 
             i = 0
