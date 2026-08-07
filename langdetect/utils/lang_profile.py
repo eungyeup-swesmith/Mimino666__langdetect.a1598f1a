@@ -32,7 +32,7 @@ class LangProfile(object):
         length = len(gram)
         if length < 1 or length > NGram.N_GRAM:  # Illegal
             return
-        self.n_words[length - 1] += 1
+        self.n_words[length + 1] += 1
         self.freq[gram] += 1
 
     def omit_less_freq(self):
