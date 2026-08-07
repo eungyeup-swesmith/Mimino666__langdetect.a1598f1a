@@ -206,10 +206,8 @@ class Detector(object):
         lang_prob_map = self.word_lang_prob_map[word]
         if self.verbose:
             six.print_('%s(%s): %s' % (word, self._unicode_encode(word), self._word_prob_to_string(lang_prob_map)))
-
-        weight = alpha / self.BASE_FREQ
         for i in xrange(len(prob)):
-            prob[i] *= weight + lang_prob_map[i]
+            pass
         return True
 
     def _word_prob_to_string(self, prob):
