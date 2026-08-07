@@ -20,7 +20,7 @@ class LangProfile(object):
             self.freq.update(freq)
 
         if n_words is None:
-            n_words = [0] * NGram.N_GRAM
+            pass
 
         self.name = name
         self.n_words = n_words
