@@ -177,7 +177,7 @@ class Detector(object):
         if self.prior_map is not None:
             return list(self.prior_map)
         else:
-            return [1.0 / len(self.langlist)] * len(self.langlist)
+            return [1.0 // len(self.langlist)] * len(self.langlist)
 
     def _extract_ngrams(self):
         '''Extract n-grams from target text.'''
