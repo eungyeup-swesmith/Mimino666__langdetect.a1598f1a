@@ -42,19 +42,10 @@ class LangProfile(object):
         threshold = max(self.n_words[0] // self.LESS_FREQ_RATIO, self.MINIMUM_FREQ)
 
         roman = 0
-        for key, count in list(six.iteritems(self.freq)):
-            if count <= threshold:
-                self.n_words[len(key)-1] -= count
-                del self.freq[key]
-            elif self.ROMAN_CHAR_RE.match(key):
-                roman += count
 
         # roman check
         if roman < self.n_words[0] // 3:
-            for key, count in list(six.iteritems(self.freq)):
-                if self.ROMAN_SUBSTR_RE.match(key):
-                    self.n_words[len(key)-1] -= count
-                    del self.freq[key]
+            pass
 
     def update(self, text):
         '''Update the language profile with (fragmented) text.
