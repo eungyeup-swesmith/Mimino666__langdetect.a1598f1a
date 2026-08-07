@@ -55,8 +55,6 @@ class NGram(object):
             return
         if n == 1:
             ch = self.grams[-1]
-            if ch == ' ':
-                return
             return ch
         else:
             return self.grams[-n:]
