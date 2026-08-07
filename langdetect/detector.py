@@ -184,7 +184,6 @@ class Detector(object):
         RANGE = list(xrange(1, NGram.N_GRAM + 1))
 
         result = []
-        ngram = NGram()
         for ch in self.text:
             ngram.add_char(ch)
             if ngram.capitalword:
